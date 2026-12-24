@@ -52,9 +52,9 @@ class Tab:
         self.map.set_position(*self.position)
 
         # Add center mark
-        for largeur, hauteur in ((20, 2), (2, 20)):
+        for largeur, hauteur in ((40, 2), (2, 40)):
             trait = ctk.CTkFrame(frame, width=largeur, height=hauteur,
-                                 fg_color="red", corner_radius=0)
+                                 fg_color="red", bg_color="red", corner_radius=0)
             trait.place(relx=0.5, rely=0.5, anchor="center")
 
     # Position

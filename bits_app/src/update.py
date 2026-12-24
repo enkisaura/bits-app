@@ -3,6 +3,9 @@
 import customtkinter as ctk
 from importlib.metadata import distributions
 
+from docutils.nodes import row
+
+
 class Tab:
     def __init__(self):
         self.bits_modules = {
@@ -45,18 +48,18 @@ class Tab:
     def pack(self, Root):
         # Create frame
         self.MainFrame = ctk.CTkFrame(master=Root)
-        self.MainFrame.pack() # Pack
+        self.MainFrame.pack(fill="both", expand=True, anchor="center") # Pack
 
         current_row = 0
         for _, module_name in enumerate(self.bits_modules):
-            self.add_module(module_name)
+            current_row = self.add_module(module_name, current_row)
 
-    def add_module(self, module_name, lbl_width=600, version_width=200) -> int:
+    def add_module(self, module_name, row, lbl_width=600, version_width=200) -> int:
         current_dict = self.bits_modules[module_name]
 
         # Create new frame
         current_dict["frame"] = ctk.CTkFrame(master=self.MainFrame)
-        current_dict["frame"].pack(fill="x", padx=10, pady=5) # Pack
+        current_dict["frame"].grid(row=row, column=0, padx=10, pady=5) # Pack
 
         # Title and description
         title = ctk.CTkLabel(current_dict["frame"], text=current_dict["name"],
@@ -93,6 +96,8 @@ class Tab:
         current_dict["dwnld_button"] = dwnld
 
         dwnld.configure(state="disabled") # TODO
+
+        return row + 1
 
     ##################################################################################################################
     ## Something else

@@ -19,8 +19,10 @@ class Tab:
     ## Window init
     def pack(self, Root):
         # Create frame
-        self.MainFrame = ctk.CTkFrame(master=Root)
-        self.MainFrame.pack(fill="both", expand=True, anchor="center") # Pack
+        self.back_frame = ctk.CTkFrame(master=Root)
+        self.back_frame.pack(anchor="center") # Pack
+        self.MainFrame = ctk.CTkFrame(master=self.back_frame)
+        self.MainFrame.pack(anchor="center") # Pack
         current_row = 0
 
         # Populate frame

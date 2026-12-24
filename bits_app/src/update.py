@@ -3,9 +3,6 @@
 import customtkinter as ctk
 from importlib.metadata import distributions
 
-from docutils.nodes import row
-
-
 class Tab:
     def __init__(self):
         self.bits_modules = {
@@ -83,7 +80,7 @@ class Tab:
             dwnld_txt = "Update"
             dwnld_command = self.update_module
         else:
-            version = ctk.CTkLabel(current_dict["frame"], text="Not available", font=ctk.CTkFont(size=12),
+            version = ctk.CTkLabel(current_dict["frame"], text="Not installed", font=ctk.CTkFont(size=12),
                                    text_color="red", anchor="e", wraplength=350, width=version_width)
             version.grid(row=0, column=1, sticky="w", padx=10, pady=(10, 0))
             current_dict["version_lbl"] = version

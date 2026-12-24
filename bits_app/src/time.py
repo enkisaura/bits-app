@@ -14,27 +14,25 @@ class Tab:
         self.time = now
 
         self.entry_dict = {}
-        self.frame_list = []
 
     ##################################################################################################################
     ## Window init
     def pack(self, Root):
         # Create frame
-        values_frame = ctk.CTkFrame(master=Root)
-        self.frame_list.append(values_frame)
-        values_frame.pack() # Pack
+        self.MainFrame = ctk.CTkFrame(master=Root)
+        self.MainFrame.pack() # Pack
         current_row = 0
 
         # Populate frame
-        current_row = self.mixed_window(values_frame, current_row)
-        current_row = separator(values_frame, 7, current_row)
-        current_row = self.date_window(values_frame, row=current_row) # Date
-        current_row = separator(values_frame, 7, current_row)
-        current_row = self.str_window(values_frame, row=current_row) # Str
-        current_row = separator(values_frame, 7, current_row)
-        current_row = self.sec_window(values_frame, row=current_row) # Seconds
-        current_row = separator(values_frame, 7, current_row)
-        current_row = self.tow_window(values_frame, row=current_row) # TOW
+        current_row = self.mixed_window(self.MainFrame, current_row)
+        current_row = separator(self.MainFrame, 7, current_row)
+        current_row = self.date_window(self.MainFrame, row=current_row) # Date
+        current_row = separator(self.MainFrame, 7, current_row)
+        current_row = self.str_window(self.MainFrame, row=current_row) # Str
+        current_row = separator(self.MainFrame, 7, current_row)
+        current_row = self.sec_window(self.MainFrame, row=current_row) # Seconds
+        current_row = separator(self.MainFrame, 7, current_row)
+        current_row = self.tow_window(self.MainFrame, row=current_row) # TOW
 
         self.update_now()
 

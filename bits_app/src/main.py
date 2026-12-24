@@ -1,6 +1,7 @@
 import customtkinter as ctk
 
-from bits_app.src import convert
+from bits_app.src.time import Tab as TimeGui
+from bits_app.src.update import Tab as UpdateGui
 
 def bits_app():
     # create tkinter window
@@ -10,13 +11,19 @@ def bits_app():
     tabview = ctk.CTkTabview(root_tk)
     tabview.pack(fill="both", expand=True, padx=10, pady=10)
 
-    tabview.add("Convert")
+    tabview.add("Update")
+    tabview.add("Time")
+    tabview.add("Space")
 
-    ConvertTab = convert.Tab()
+    # Update
+    UpdateTab = UpdateGui()
+    UpdateTab.pack(tabview.tab("Update"))
 
-    ConvertTab.pack(tabview.tab("Convert"))
+    # Time
+    TimeTab = TimeGui()
+    TimeTab.pack(tabview.tab("Time"))
 
-    tabview.set("Convert")
+    tabview.set("Update")
 
     root_tk.mainloop()
 

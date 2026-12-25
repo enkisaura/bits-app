@@ -1,4 +1,6 @@
 import customtkinter as ctk
+from typing import NamedTuple
+import numpy as np
 
 from bits_app.src.update import Tab as UpdateGui
 from bits_app.src.time import Tab as TimeGui
@@ -32,10 +34,10 @@ class bits_app():
 
         self.tabview.set("Modules")
 
-    def get_time(self):
+    def get_time(self) -> np.datetime64:
         return self.TimeTab.time
 
-    def get_position(self):
+    def get_position(self) -> NamedTuple:
         return self.SpaceTab.position
 
     def mainloop(self):

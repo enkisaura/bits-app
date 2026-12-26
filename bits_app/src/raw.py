@@ -4,7 +4,7 @@ from matplotlib.figure import Figure
 
 import bits
 
-from bits_app.src.utils import ConsoleTextbox, plt_to_ctk
+from bits_app.src.utils import ConsoleTextbox, plt_to_ctk, apply_ctk_theme
 from bits_app.src.viz_raw import sv_availability
 
 DEFAULT_WIDTH = 150
@@ -60,7 +60,7 @@ class Tab:
         self.browse_btn.grid(column=1, row=0, padx=inpad, pady=outpad)
 
         # Parse button
-        self.parse_btn = ctk.CTkButton(self.conf_frame, text="Parse", command=self.parse)
+        self.parse_btn = ctk.CTkButton(self.conf_frame, text="Parse", command=self.parse_btn_callback)
         self.parse_btn.grid(column=2, row=0, padx=(inpad, outpad), pady=outpad)
 
         # Output txtbox
@@ -99,6 +99,10 @@ class Tab:
         self.measurement_filepath_var.set(filepath)
 
 
+    def parse_btn_callback(self):
+        self.parse()
+        self.update_viz()
+
     def parse(self):
         # Get filepath
         self.measurement_filepath = self.measurement_filepath_ent.get()
@@ -120,3 +124,10 @@ class Tab:
 
         # Disable txtbox
         self.output_txtbox.configure(state="disabled")
+
+
+    def update_viz(self):
+        if self.raw_df is not None:
+            self.sv_av_ax.clear()
+            self.sv_av_fig, self.sv_av_ax = sv_availability(raw_df=self.raw_df, fig=self.sv_av_fig, ax=self.sv_av_ax)
+            self.sv_av_frame = apply_ctk_theme(self.sv_av_fig, self.viz_frame)

@@ -1,5 +1,3 @@
-from pickle import LONG
-
 import customtkinter as ctk
 import tkintermapview
 from typing import NamedTuple, Literal
@@ -37,11 +35,11 @@ class MockMapEntry:
 
 
 class Tab:
-    def __init__(self, get_time, set_time):
+    def __init__(self, get_time, configure_time):
         self.position = ECEFCoordinates(np.array(4048608.599), np.array(217100.840), np.array(4907135.648))
 
         self.get_time = get_time
-        self.set_time = set_time
+        self.configure_time = configure_time
 
         self.entry_dict = {}
 
@@ -85,7 +83,7 @@ class Tab:
         self.update_btn.grid(column=3, row=0, padx=out_pad, pady=(in_pad, out_pad))
 
         # Set time button
-        self.set_time_btn = ctk.CTkButton(self.position_frame, text="Set time", command=self.set_time,
+        self.set_time_btn = ctk.CTkButton(self.position_frame, text="Set time", command=self.configure_time,
                                           height=button_height)
         self.set_time_btn.grid(column=3, row=1, padx=out_pad, pady=(out_pad, in_pad))
 
@@ -126,7 +124,7 @@ class Tab:
 
 
     # Position
-    def position_window(self, Root, space_system, value_name_list=["X", "Y", "Z"],
+    def position_window(self, Root, space_system, value_name_list=("X", "Y", "Z"),
                         lbl_width=DEFAULT_WIDTH, ent_width=DEFAULT_WIDTH, out_pad=10, in_pad=5):
         # Dict
         self.entry_dict[space_system] = {}

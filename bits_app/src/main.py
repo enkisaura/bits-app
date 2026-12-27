@@ -33,9 +33,9 @@ class bits_app():
         self.SpaceTab.pack(self.tabview.tab("Position"))
 
         # Raw
-        self.SpaceTab = RawGui()
+        self.RawTab = RawGui(bits_time_setter = self.set_time)
         self.tabview.add("Measurements")
-        self.SpaceTab.pack(self.tabview.tab("Measurements"))
+        self.RawTab.pack(self.tabview.tab("Measurements"))
 
         self.tabview.set("Modules")
 
@@ -46,6 +46,7 @@ class bits_app():
     def set_time(self, time: np.datetime64):
         self.TimeTab.time = time
         self.TimeTab.update()
+        self.SpaceTab.update()
 
     def configure_time(self):
         self.tabview.set("Time")

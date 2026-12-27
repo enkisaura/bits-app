@@ -71,7 +71,7 @@ class Tab:
         ecef_frame.grid(column=1, row=0, rowspan=2, padx=out_pad, pady=out_pad)
 
         # ECI
-        eci_frame = self.position_window(self.position_frame, "ECI (m)",
+        eci_frame = self.position_window(self.position_frame, "ECI (m), depends on time",
                                           out_pad=out_pad, in_pad=in_pad, lbl_width=20, ent_width=250)
         eci_frame.grid(column=2, row=0, rowspan=2, padx=out_pad, pady=out_pad)
 
@@ -213,18 +213,18 @@ class Tab:
                 self.entry_dict["ECEF (m)"]["lbl"].configure(fg_color="red")
                 warn(str(e))
                 return e
-        elif space_system == "ECI (m)":
+        elif space_system == "ECI (m), depends on time":
             try:
                 # Read input
-                x_eci = float(self.entry_dict["ECI (m)"]["X"]["ent"].get())
-                y_eci = float(self.entry_dict["ECI (m)"]["Y"]["ent"].get())
-                z_eci = float(self.entry_dict["ECI (m)"]["Z"]["ent"].get())
+                x_eci = float(self.entry_dict["ECI (m), depends on time"]["X"]["ent"].get())
+                y_eci = float(self.entry_dict["ECI (m), depends on time"]["Y"]["ent"].get())
+                z_eci = float(self.entry_dict["ECI (m), depends on time"]["Z"]["ent"].get())
                 # Convert
                 new_position = bits.convert.space.eci_to_ecef(self.get_time(), x_eci, y_eci, z_eci)
                 # Update
                 self.position = ECEFCoordinates(new_position[0], new_position[1], new_position[2])
             except Exception as e:  # Input is not valid
-                self.entry_dict["ECI (m)"]["lbl"].configure(fg_color="red")
+                self.entry_dict["ECI (m), depends on time"]["lbl"].configure(fg_color="red")
                 warn(str(e))
                 return e
         else:
@@ -265,9 +265,9 @@ class Tab:
         y_eci = int(state[1] * 1e3)/1e3
         z_eci = int(state[2] * 1e3)/1e3
         # Update
-        self.entry_dict["ECI (m)"]["X"]["var"].set(x_eci)
-        self.entry_dict["ECI (m)"]["Y"]["var"].set(y_eci)
-        self.entry_dict["ECI (m)"]["Z"]["var"].set(z_eci)
+        self.entry_dict["ECI (m), depends on time"]["X"]["var"].set(x_eci)
+        self.entry_dict["ECI (m), depends on time"]["Y"]["var"].set(y_eci)
+        self.entry_dict["ECI (m), depends on time"]["Z"]["var"].set(z_eci)
 
         # Map
         self.entry_dict["map"]["mapview"].set_position(float(lat), float(lon))
